@@ -23,6 +23,10 @@ Watch:
 Orientation reads:
 - https://matklad.github.io/2021/05/31/how-to-test.html
   - primary testing philosophy, feature tests, cheap fixtures, and testability
+  - caller-level tests shape the data model; they do not choose small
+    function signatures
+- https://matklad.github.io/2025/03/19/comptime-zig-orm.html
+  - sketches the interface it wants before writing the implementation
 - https://matklad.github.io/2022/07/04/unit-and-integration-tests.html
   - purity and extent as separate design choices
 - https://matklad.github.io/2025/04/15/underusing-snapshot-testing.html

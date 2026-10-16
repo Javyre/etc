@@ -31,7 +31,8 @@ Goal: resolve the choice, control context use, and grow a reusable evidence inde
 - Agent engineering, primary: `./references/poteto.md`, `./references/matt-pocock.md`
 - Primitive set: `./references/casey-muratori.md`, `./references/andrew-kelley.md`, `./references/raph-levien.md`, `./references/matklad.md`
 - Surface truth: `./references/casey-muratori.md`, `./references/andrew-kelley.md`, `./references/joran-dir-greef.md`, `./references/floooh.md`
-- API and seams: `./references/burnt-sushi.md`, `./references/mitchell-hashimoto.md`, `./references/matklad.md`, `./references/withoutboats.md`
+- API and seams: `./references/burnt-sushi.md`, `./references/mitchell-hashimoto.md`, `./references/matklad.md`, `./references/withoutboats.md`, `./references/linux-kernel.md`
+- API sketching, caller first: `./references/casey-muratori.md`, `./references/linux-kernel.md`, `./references/matklad.md`
 - State and identity: `./references/raph-levien.md`, `./references/nick-fitzgerald.md`, `./references/aria-beingessner.md`, `./references/joran-dir-greef.md`
 - Ownership and concurrency: `./references/mara-bos.md`, `./references/niko-matsakis.md`, `./references/aria-beingessner.md`, `./references/withoutboats.md`
 - Cost and layout: `./references/casey-muratori.md`, `./references/andrew-kelley.md`, `./references/chris-fallin.md`, `./references/nick-fitzgerald.md`, `./references/joran-dir-greef.md`, `./references/floooh.md`

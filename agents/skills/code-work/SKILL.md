@@ -33,8 +33,8 @@ composition, in code or in design discussion, load
 1. Scope: infer intent and design scope from the request and repository
    contracts. Apply Code Work within them. Preserve project behavior unless
    redesign is in scope.
-2. System shape: choose the semantic shape (see System shape). Use Sketch
-   when the shape remains unresolved.
+2. System shape: choose the semantic shape (see System shape). Write a usage
+   sketch (see Sketch) for each interface the change adds or reshapes.
 3. Mechanical realization: check that shape against state ownership, data layout,
    movement, control flow, cost, concurrency, and nearby proof. Use code and tests
    to expose mismatches. Fixed-shape mechanical work may start here.
@@ -43,6 +43,7 @@ composition, in code or in design discussion, load
    active. For taste alignment or an expression choice these rules do not settle,
    load `./references/code-expression.md`.
 5. Feedback:
+   - A call site that no longer matches its usage sketch returns to Sketch.
    - Awkward composition or unclear ownership returns to System shape.
    - Hidden state, cost, or implementation strain returns to Mechanical realization.
    - Code friction returns to whichever shape it exposes as wrong.
@@ -60,15 +61,50 @@ or when the user asks how to split it, load
 
 ## Sketch
 
-When semantic shape remains unresolved, sketch caller usage, core data,
-ownership, seams, key signatures, and control flow in commentary. Derive each
-shape from first principles: the system's own state, invariants, and costs.
-Precedent checks the derivation for missed constraints; it never justifies the
-shape on its own. Compare at most two credible shapes and recommend one.
-Proceed on reversible engineering choices. Ask when product values or
-irreversible contracts decide the fork. Before an abstraction others rely on
-lands, preview its call sites in chat, even as a rough or fake snippet, so
-the diff holds no design surprise.
+Before implementing an interface that callers write against, new or
+reshaped, internal or public, write its **usage sketch**: the code a caller
+would write against the interface you want, before that interface exists.
+Usually the sketch is calling code. For a wire format it is a payload, for
+configuration the file a user writes, for a command a terminal session. A
+good sketch reads like ordinary code, and a reader can still guess from it
+alone the state, ownership, and costs the design needs underneath. Two or
+three sketches let a reader triangulate a design faster than prose or type
+definitions do. Write types, signatures, and layout after the sketch is
+convincing; they must make the sketched calls work.
+
+Write the sketch even when nobody will review it. It exposes design problems
+before implementation details start to shape the interface: a call that
+reads badly, a caller that must hold state it should not own, a failure the
+caller cannot handle. Fix them in the sketch, where a change costs a few
+lines. While implementing, compare the real call sites with the sketch. When
+the implementation would make a call site differ from it, decide that design
+change in the sketch first.
+
+A sketch is one coherent piece of code, not a list of features to cover:
+
+- Real case: sketch the use that motivates the design, as a real caller
+  would write it. An invented case produces an interface for needs no
+  caller has.
+- Detail: keep the lines that show the decision and cut setup and plumbing.
+  Write the part under discussion in full. An elided `{ ... }` or a field
+  layout compressed onto one line hides the decision the sketch should show.
+- Corners: when one sketch cannot show a case the design must handle, such
+  as the failure path or a different kind of caller, add a sketch that
+  differs in that one respect. Use the same concrete value, such as one
+  error or one key, in every alternative so the reader can compare them.
+- Result: show what the caller or user sees in the end: the returned value,
+  the stored record, the printed output.
+- Current state: when the reader does not know the code being changed,
+  first show how it works today as a short trace or tree.
+
+Derive each shape from first principles: the system's own state, invariants,
+and costs. Precedent checks the derivation for missed constraints; it never
+justifies the shape on its own. Compare at most two credible shapes and
+recommend one. Proceed on reversible engineering choices. Ask when product
+values or irreversible contracts decide the fork. Before committing an
+abstraction others will rely on, show its usage sketch in chat so the diff
+holds no design surprise. Report any design choice the implementation made
+that the sketch did not show.
 
 ## Experiments
 

@@ -53,8 +53,8 @@ receipt is not.
 
 ## Previews
 
-Preview abstractions as Sketch in `SKILL.md` describes, with rough call sites
-from the main caller stories, internal or external, at the rigor the stakes
+Preview abstractions as Sketch in `SKILL.md` describes, with usage sketches
+of the main caller stories, internal or external, at the rigor the stakes
 need. When showing is cheaper than discussing, implement the slice and mark
 the item **shown, not decided** at the top of its summary.
 
