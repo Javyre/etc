@@ -20,12 +20,37 @@ let
     }:
     { "${dir}/CLAUDE.md".source = agentsMd; } // linkSkills "${dir}/skills" skills;
 
+  # The caller's env entries are defaults; a variable set at launch wins.
   wrapClaude =
-    package: bin: claudeHome:
+    package:
+    {
+      bin,
+      dir,
+      env,
+      ...
+    }:
+    let
+      configDir = "${config.home.homeDirectory}/${dir}";
+      envFlags = lib.concatMapAttrsStringSep " " (
+        name: value:
+        lib.escapeShellArgs [
+          "--set-default"
+          name
+          value
+        ]
+      ) env;
+      shellFlags = lib.optionals (cfg.shell != null) [
+        "--set"
+        "CLAUDE_CODE_SHELL"
+        cfg.shell
+      ];
+    in
     pkgs.runCommand bin { nativeBuildInputs = [ pkgs.makeBinaryWrapper ]; } ''
       mkdir -p $out/bin
       makeBinaryWrapper ${lib.getExe package} $out/bin/${bin} \
-        --set CLAUDE_CONFIG_DIR ${lib.escapeShellArg claudeHome}
+        --set CLAUDE_CONFIG_DIR ${lib.escapeShellArg configDir} \
+        ${envFlags} \
+        ${lib.escapeShellArgs shellFlags}
     '';
 
   # If ~/.claude reappears, something bypassed this.
@@ -60,6 +85,11 @@ let
         type = lib.types.attrsOf lib.types.path;
         description = "Skill name to source, linked under skills/.";
       };
+      env = lib.mkOption {
+        type = lib.types.attrsOf lib.types.str;
+        default = { };
+        description = "Environment defaults for this home's sessions.";
+      };
     };
   };
 in
@@ -73,6 +103,14 @@ in
       type = lib.types.bool;
       description = "Install a `claude` that exits unless CLAUDE_CONFIG_DIR is set.";
     };
+    shell = lib.mkOption {
+      type = lib.types.nullOr lib.types.path;
+      default = null;
+      description = ''
+        Bash or zsh for the Bash tool, as CLAUDE_CODE_SHELL. Null leaves
+        Claude Code's own pick: SHELL if bash or zsh, else a system shell.
+      '';
+    };
     # Each home has its own login, sessions and history.
     homes = lib.mkOption {
       type = lib.types.attrsOf (lib.types.submodule homeModule);
@@ -82,9 +120,7 @@ in
   config = lib.mkIf cfg.enable {
     home.packages =
       lib.optional cfg.refuseDefaultHome (guardClaude cfg.package)
-      ++ lib.mapAttrsToList (
-        _: h: wrapClaude cfg.package h.bin "${config.home.homeDirectory}/${h.dir}"
-      ) cfg.homes;
+      ++ lib.mapAttrsToList (_: wrapClaude cfg.package) cfg.homes;
 
     # Each home needs its own dir. Two that share one, with the same
     # sources, merge silently into one login and history.

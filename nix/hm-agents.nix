@@ -92,17 +92,24 @@ in
     enable = true;
     package = inputs'.llm-agents.packages.claude-code;
     refuseDefaultHome = true;
+    # Agents write bash. Under zsh, the login shell here, `$var` does not
+    # word-split, `=word` expands, and an unmatched glob fails the command.
+    shell = lib.getExe pkgs.bashInteractive;
     homes.personal = {
       bin = "claude-personal";
       dir = ".claude-personal";
       inherit agentsMd;
       skills = sharedSkills;
+      # CODEX names the Codex command, as EDITOR names the editor. A CODEX set
+      # at launch overrides this pairing.
+      env.CODEX = config.jv.codex.homes.personal.bin;
     };
     homes.work = {
       bin = "claude-work";
       dir = ".claude-work";
       inherit agentsMd;
       skills = sharedSkills;
+      env.CODEX = config.jv.codex.homes.work.bin;
     };
   };
 }

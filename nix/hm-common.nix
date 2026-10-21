@@ -37,7 +37,15 @@ in
     fd
     eza
     ripgrep
+    # GNU userland throughout, as project devshells have it, so `sed` agrees
+    # with `cp` in every shell.
     coreutils
+    gnused
+    gawk
+    findutils
+    gnugrep
+    gnutar
+    diffutils
     abduco
     numbat
     xh
