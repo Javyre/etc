@@ -2,7 +2,8 @@
 name: jv-review
 description: >-
   Seam-first, proof-carrying review for Javyre standards. Use for review,
-  review-driven fixes, or when another skill names it as its review engine.
+  review-driven fixes, a Codex review, or when another skill names it as its
+  review engine.
 ---
 
 # jv-review
@@ -81,6 +82,12 @@ anchors; omit candidate conclusions.
 Scouts return observed shape, evidence, uncertainty, and unresolved seams.
 The root verifies material evidence, resolves disagreement, tracks premises, and
 integrates one System model. Scout work counts as Study only after integration.
+
+**Codex review.** Write the request (which changes, what to check) to a file
+and run [`scripts/codex-review`](scripts/codex-review) on it in the
+background; when the user names a Codex, pass its command with `--codex`.
+Treat its findings as a scout's: verify each against source before adopting
+or rejecting it.
 
 **Follow the behavior.** When ownership moves, trace the old cases through the
 new path. Verify their final result and state which cases remain unproven.

@@ -126,10 +126,10 @@ For rendered output (HTML, formatted documents), load `$typesetting`.
 
 ## Register
 
-Plain words in short sentences, in a direct voice. `$unslop` covers AI
-tells. Use ASD-STE100 on request, and by default for binding or
-under-pressure text: specs and runbooks. There it should read like an
-aircraft manual, not an article.
+Plain words in short sentences, in a direct voice. Load `$unslop` and apply
+it before you send a draft. Use ASD-STE100 on request, and by default for
+binding or under-pressure text: specs and runbooks. There it should read like
+an aircraft manual, not an article.
 
 ## Revising
 

@@ -253,8 +253,14 @@ name: `items` and `pinned_items`, not `normal_items`.
   contribution more clearly.
 - Weight: use the space the explanation needs. Explain where understanding
   first becomes necessary; let later parallel cases use that context.
-- Voice: prefer terse, direct language. Preserve an apt phrase or candid
-  note when it helps. State uncertainty as uncertainty.
+- Voice: read like good reference documentation. Name each referent rather
+  than chaining pronouns: "the parent order's size", not "its size". Make
+  the documented item the subject rather than having the program narrate
+  itself: "Removed without executing", not "The engine removes it and
+  carries…". One fact per sentence. Preserve an apt phrase or candid note
+  when it helps. State uncertainty as uncertainty.
+- Self-review: before showing a change, reread every comment, doc comment,
+  and message it adds as that later reader, then load `$unslop` and apply it.
 - Audience: a comment speaks to whoever reads this code later, at any
   revision, with only the code in front of them: what holds and why it
   must, in the register of documentation. A doc comment speaks to callers

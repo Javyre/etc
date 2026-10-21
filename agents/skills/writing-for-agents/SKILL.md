@@ -163,3 +163,5 @@ behavior, scope, judgment, or proof.
 The no-op test is model-relative. When readers disagree about the default, run
 the document and observe it. Judge leading words by the same test. Stronger
 wording earns its place through changed behavior, not intensity alone.
+
+Before proposing new or edited lines, load `$unslop` and apply it.

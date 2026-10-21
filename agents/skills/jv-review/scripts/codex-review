@@ -1,0 +1,52 @@
+#!/usr/bin/env bash
+# usage: codex-review [--codex COMMAND] PROMPT_FILE [CODEX_EXEC_OPTION]...
+#
+# Runs a static Codex review of the request in PROMPT_FILE and prints the
+# review. Codex runs read-only, at medium effort unless an option such as
+# `-c model_reasoning_effort=high` overrides it. COMMAND runs Codex; it
+# defaults to $CODEX, then `codex`, as $EDITOR picks an editor. The paths
+# of the review and of the full trace print first.
+set -euo pipefail
+
+usage() {
+  sed -n '2,8s/^# \{0,1\}//p' "$0" >&2
+  exit 64
+}
+
+codex=${CODEX:-codex}
+if [ "${1:-}" = --codex ]; then
+  [ $# -ge 2 ] || usage
+  codex=$2
+  shift 2
+fi
+[ $# -ge 1 ] && [ -r "$1" ] || usage
+command -v "$codex" >/dev/null || {
+  echo "codex-review: no such command: $codex" >&2
+  exit 127
+}
+request=$1
+shift
+
+tmp=${TMPDIR:-/tmp}
+out=$(mktemp -d "${tmp%/}/codex-review.XXXXXX")
+{
+  printf '%s\n\n' 'Static review only: read code, diffs, and history. Do not build, run tests, or write files.'
+  cat "$request"
+} >"$out/prompt.md"
+echo "review: $out/review.md"
+echo "trace: $out/trace.log"
+
+# codex exec appends piped stdin to its prompt and waits for stdin to close.
+# The prompt is stdin here, so no inherited stream can hold the run open.
+status=0
+"$codex" exec -s read-only -c model_reasoning_effort=medium "$@" \
+  -o "$out/review.md" - <"$out/prompt.md" >"$out/trace.log" 2>&1 || status=$?
+
+if [ -s "$out/review.md" ]; then
+  cat "$out/review.md"
+else
+  echo "codex-review: no review written (exit $status); trace tail:" >&2
+  [ "$status" -ne 0 ] || status=1
+  tail -n 20 "$out/trace.log" >&2
+fi
+exit "$status"

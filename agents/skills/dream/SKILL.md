@@ -64,15 +64,15 @@ harmful truth   → prune
 covered already → check why it failed before deciding no edit
 ```
 
-One meaning, one owner. Prefer the smallest change local to its owner.
+One meaning, one owner. Before adding a rule, reword, merge, or prune the one
+that already owns the meaning; add lines only for truth no rule holds.
 
 Shared owners are project-agnostic. State the rule in the owner's terms, with
 examples that hold in any project; project specifics go to that project's
 instructions. Lift each lesson from the instance that raised it to the
 philosophy behind it: a reaction to one name, tool, or episode reveals part of
 the user's model of good work, and that model is what transfers. Go as deep as
-the evidence supports; the user pushes back when it overreaches. Reread each
-shared edit as a stranger to the mined project.
+the evidence supports.
 
 Review completes when every candidate is admitted, excluded with proof, or
 bounded `q:`.
@@ -95,5 +95,6 @@ rereview the friction seam.
 ## Done Delta
 
 Dream completes when every material episode has source, cause, and disposition;
-each proposal has one owner and plausible effect; and approved edits remove
-superseded truth.
+each proposal has one owner and plausible effect, states a principle a stranger
+to the mined project would accept, and adds no line an existing rule could
+carry; and approved edits remove superseded truth.

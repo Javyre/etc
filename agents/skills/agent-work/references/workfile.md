@@ -37,11 +37,16 @@ S1 behavioral D1 (stop on fill), D2 (cancel pair)  done: <change>
 S2 behavioral D4 (report on cause)                 waits on D3
 
 ## Now
-<five lines at most: state, blockers, next action>
+<five lines at most: state, where it runs (checkout or workspace, and any
+parallel workstream in the repo), blockers, next action>
 ```
 
 ## Rules
 
+- **Write at checkpoints.** Update Now when a decision settles, when a slice
+  commits, and before anything that can outlast the turn: a long build, a
+  probe, another agent's review. A session can end at any moment (limit,
+  stall, compaction), and the next one sees only what was written.
 - **Index, not store.** Each decision is one line plus a pointer to its detail
   in code, a PR, a brief, or a session. Slices and Now follow the same rule.
 - **The user's confidence sets the state.** `settled` means they said it
