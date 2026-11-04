@@ -307,9 +307,17 @@ in
         "$character"
       ];
       right_format = lib.concatStrings [
-        "$git_branch"
+        "$vcs"
         "$direnv"
       ];
+      vcs = {
+        order = [
+          "jj"
+          "git"
+        ];
+        jj_modules = "$jj_bookmark$jj_change$jj_status";
+        git_modules = "$git_branch";
+      };
       username = {
         format = "[$user]($style) ";
       };
