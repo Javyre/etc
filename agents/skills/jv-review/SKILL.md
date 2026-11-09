@@ -83,7 +83,8 @@ Scouts return observed shape, evidence, uncertainty, and unresolved seams.
 The root verifies material evidence, resolves disagreement, tracks premises, and
 integrates one System model. Scout work counts as Study only after integration.
 
-**Codex review.** Write the request (which changes, what to check) to a file
+**Codex review.** Write the request (which changes, what they own and leave
+to their neighbours such as the rest of a PR stack, what to check) to a file
 and run [`scripts/codex-review`](scripts/codex-review) on it in the
 background; when the user names a Codex, pass its command with `--codex`.
 Treat its findings as a scout's: verify each against source before adopting

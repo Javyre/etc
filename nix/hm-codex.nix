@@ -23,13 +23,18 @@ let
 
   # Pin the state database to the home too; an inherited CODEX_SQLITE_HOME
   # would point every home at one database.
+  #
+  # Codex runs commands in the account's login shell, /bin/zsh -lc here. The
+  # login profile's path_helper puts /usr/bin first, so agents get BSD sed and
+  # find. Without the login flag, commands keep the caller's Nix PATH.
   wrapCodex =
     bin: codexHome:
     pkgs.runCommand bin { nativeBuildInputs = [ pkgs.makeBinaryWrapper ]; } ''
       mkdir -p $out/bin
       makeBinaryWrapper ${lib.getExe cfg.package} $out/bin/${bin} \
         --set CODEX_HOME ${lib.escapeShellArg codexHome} \
-        --set CODEX_SQLITE_HOME ${lib.escapeShellArg codexHome}
+        --set CODEX_SQLITE_HOME ${lib.escapeShellArg codexHome} \
+        --add-flag -c --add-flag allow_login_shell=false
     '';
 
   # Without CODEX_HOME, codex falls back to ~/.codex, so a bare `codex` would
