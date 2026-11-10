@@ -13,11 +13,11 @@ let
   codexBin =
     let
       codex = inputs'.codex-nix.packages.default;
-      version = "0.166.0";
+      version = "0.167.0";
       platform = pkgs.stdenv.hostPlatform;
       hashes = {
-        "0.166.0" = {
-          aarch64-darwin = "sha256-VaRAy1eflwq+fHmrGB5UsOpMQZvpnzM7vYaO66ycIfA=";
+        "0.167.0" = {
+          aarch64-darwin = "sha256-r0XtRdlA15mICWIsHAKW0wmO19f61pUoRCLCKL1FRRc=";
         };
       };
       target = "${platform.parsed.cpu.name}-apple-darwin";
