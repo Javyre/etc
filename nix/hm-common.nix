@@ -400,6 +400,8 @@ in
   programs.quil.enable = true;
   # fish's C-r picks history with `quil pick`, replacing fzf's.
   programs.quil.enableFishIntegration = true;
+  # M-j shows `quil log` in the prompt's place.
+  programs.quil.fishBindings."alt-j" = "quil_look_widget log";
 
   programs.git = {
     enable = true;

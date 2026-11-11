@@ -484,10 +484,10 @@
         "zls": "zls"
       },
       "locked": {
-        "lastModified": 1794001523,
-        "narHash": "sha256-yC+09CUrviJP1mofghQkPtM+1zjyCjn4uL9Mty3XXhI=",
-        "rev": "04c938326d8ae9770e1bdfc842e68ba0a5d6152a",
-        "revCount": 1303,
+        "lastModified": 1794420223,
+        "narHash": "sha256-CEMpYhCVWtXcz9tm/HxmZrm5Nwl+zh7NDi4ZZhsob08=",
+        "rev": "9b1e88fec09b94a6618afaa749c8c61bbf0dee2c",
+        "revCount": 1511,
         "type": "git",
         "url": "file:///Users/javyre/src/quil2"
       },
