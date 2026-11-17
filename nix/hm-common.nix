@@ -296,69 +296,21 @@ in
   programs.direnv = {
     enable = true;
     nix-direnv.enable = true;
+    # programs.fish.interactiveShellInit installs a hook of its own.
+    enableFishIntegration = false;
   };
 
-  programs.starship = {
-    enable = true;
-    settings = {
-      add_newline = false;
-      format = lib.concatStrings [
-        "$username"
-        "$directory"
-        "$cmd_duration"
-        "$character"
-      ];
-      right_format = lib.concatStrings [
-        "$vcs"
-        "$direnv"
-      ];
-      vcs = {
-        order = [
-          "jj"
-          "git"
-        ];
-        jj_modules = "$jj_bookmark$jj_change$jj_status";
-        git_modules = "$git_branch";
-      };
-      username = {
-        format = "[$user]($style) ";
-      };
-      directory = {
-        style = "";
-        truncate_to_repo = false;
-        before_repo_root_style = "dimmed";
-        repo_root_style = "bold";
-        truncation_symbol = "…/";
-        # substitutions = {
-        #   "~/etc" = "+";
-        #   "~/src" = "@";
-        # };
-      };
-      character = {
-        success_symbol = "[->](bold blue)";
-        error_symbol = "[->](bold red)";
-        vimcmd_symbol = "[<-](bold green)";
-        vimcmd_replace_one_symbol = "[<-](bold yellow)";
-        vimcmd_replace_symbol = "[<-](bold yellow)";
-        vimcmd_visual_symbol = "[<-](bold purple)";
-      };
-      direnv = {
-        format = "[$symbol$loaded+$allowed]($style)";
-        disabled = false;
-        style = "dimmed";
-        allowed_msg = "A";
-        not_allowed_msg = "NA";
-        denied_msg = "DENIED";
-        loaded_msg = "L";
-        unloaded_msg = "NL";
-      };
-      git_branch = {
-        format = "[$symbol$branch(:$remote_branch)]($style) ";
-        symbol = " ";
-        style = "dimmed";
-      };
-    };
-  };
+  assertions = [
+    {
+      assertion = config.programs.direnv.package.version == "2.38.2";
+      message = ''
+        __jv_direnv_export_needed in nix/hm-common.nix repeats the reload
+        decision of direnv 2.38.2. Compare it with exportCommand in
+        internal/cmd/cmd_export.go and FileTime.Check in
+        internal/cmd/file_times.go of the new direnv, then update this version.
+      '';
+    }
+  ];
 
   programs.zsh = {
     enable = true;
@@ -381,7 +333,168 @@ in
       '';
     interactiveShellInit = ''
       set fish_greeting # Disable greeting
+
+      # direnv's stock hook forks `direnv export` on every prompt. The
+      # handlers below fork it only when direnv would change the environment.
+      ${lib.getExe config.programs.direnv.package} hook fish | source
+      functions --erase __direnv_export_eval __direnv_export_eval_2
+
+      function __jv_direnv_export
+          ${lib.getExe config.programs.direnv.package} export fish | source
+          __direnv_update_fish_complete_path
+          __jv_direnv_decode_watches
+      end
+
+      function __jv_direnv_on_prompt --on-event fish_prompt
+          __jv_direnv_export_needed; and __jv_direnv_export
+
+          # A directory change made at the prompt, as alt-left makes, applies
+          # at once. A cd inside a running command waits for the next prompt.
+          function __jv_direnv_on_cd --on-variable PWD
+              __jv_direnv_export
+          end
+      end
+
+      function __jv_direnv_on_preexec --on-event fish_preexec
+          functions --erase __jv_direnv_on_cd
+      end
     '';
+
+    # The prompt runs on every RET, so it forks nothing: builtins only.
+    functions = {
+      # Prints the nearest directory, from $PWD upward, that contains one of
+      # the named entries.
+      __jv_find_up = ''
+        set -l dir $PWD
+        while true
+            for name in $argv
+                if test -e $dir/$name
+                    echo $dir
+                    return
+                end
+            end
+            test $dir = /; and return 1
+            set dir (path dirname $dir)
+        end
+      '';
+
+      # [user ]<path> [<duration> ]->
+      fish_prompt = ''
+        set -l last_status $status
+        set -l home_pattern '^'(string escape --style=regex -- $HOME)'(?=/|$)'
+
+        if set -q SSH_CONNECTION; or fish_is_root_user
+            echo -n "$USER "
+        end
+
+        # Inside a repo the path reads dim parents, bold repo root, plain
+        # rest: ~/src/ + quil + /src/term.
+        if set -l root (__jv_find_up .jj .git)
+            set -l parents_and_name \
+                (string replace -r -- $home_pattern '~' $root | string split -r -m1 /)
+            if set -q parents_and_name[2]
+                set_color --dim
+                echo -n $parents_and_name[1]/
+                set_color normal
+            end
+            set_color --bold
+            echo -n $parents_and_name[-1]
+            set_color normal
+            echo -n (string sub -s (math (string length -- $root) + 1) -- $PWD)
+        else
+            echo -n (string replace -r -- $home_pattern '~' $PWD)
+        end
+
+        if test $CMD_DURATION -ge 2000
+            set -l seconds (math "floor($CMD_DURATION / 1000)")
+            set_color --bold yellow
+            if test $seconds -ge 60
+                echo -n " "(math "floor($seconds / 60)")m(math "$seconds % 60")s
+            else
+                echo -n " "$seconds"s"
+            end
+        end
+
+        if test $last_status -eq 0
+            set_color --bold blue
+        else
+            set_color --bold red
+        end
+        echo -n " -> "
+        set_color normal
+      '';
+
+      # L when direnv has an allowed .envrc loaded. NL when an .envrc applies
+      # here and is not loaded: direnv blocked it, or its hook did not run.
+      fish_right_prompt = ''
+        if set -q DIRENV_FILE; and set -q __jv_direnv_allowed
+            set_color --dim
+            echo -n L
+        else if set -q DIRENV_FILE; or __jv_find_up .envrc >/dev/null
+            set_color --bold red
+            echo -n NL
+        end
+        set_color normal
+      '';
+
+      # Succeeds when `direnv export` would change the environment. Repeats
+      # the decision of exportCommand in direnv's internal/cmd/cmd_export.go
+      # without forking. Any doubt answers yes, which costs one fork.
+      __jv_direnv_export_needed = ''
+        set -l rc_dir (__jv_find_up .envrc)
+        if not set -q DIRENV_FILE
+            # Nothing is loaded: direnv loads an .envrc that applies here, or
+            # reverts a leftover diff.
+            test -n "$rc_dir"; or set -q DIRENV_DIFF
+            return
+        end
+        test -n "$rc_dir"; or return 0
+        test "$(path resolve -- $rc_dir)/.envrc" = "$DIRENV_FILE"; or return 0
+        test -z "$DIRENV_REQUIRED"; or return 0
+
+        __jv_direnv_decode_watches
+        # direnv reloads on an empty watch list too.
+        set -q __jv_direnv_present_paths[1]; or return 0
+        test "$(path mtime -- $__jv_direnv_present_paths)" = "$__jv_direnv_present_mtimes"
+        or return 0
+        set -q __jv_direnv_absent_paths[1]
+        and test -n "$(path mtime -- $__jv_direnv_absent_paths)"
+      '';
+
+      # Unpacks $DIRENV_WATCHES, the files direnv recorded when it loaded the
+      # .envrc, into the lists __jv_direnv_export_needed compares against.
+      # Forks only when $DIRENV_WATCHES differs from the value last unpacked.
+      __jv_direnv_decode_watches = ''
+        test "$DIRENV_WATCHES" = "$__jv_direnv_decoded_watches"; and return
+        set -g __jv_direnv_decoded_watches $DIRENV_WATCHES
+        set -g __jv_direnv_present_paths
+        set -g __jv_direnv_absent_paths
+        set -e __jv_direnv_allowed
+        set -l present_mtimes
+        set -q DIRENV_WATCHES; or return
+
+        for watch in (
+            ${lib.getExe config.programs.direnv.package} show_dump $DIRENV_WATCHES 2>/dev/null |
+                ${lib.getExe pkgs.jq} -r '.[] | [.exists, .modtime, .path] | @tsv'
+        )
+            set -l exists_mtime_path (string split -m2 \t -- $watch)
+            if test $exists_mtime_path[1] = true
+                set -a __jv_direnv_present_paths $exists_mtime_path[3]
+                set -a present_mtimes $exists_mtime_path[2]
+                # direnv records its approval of an .envrc as a file here.
+                string match -q '*/direnv/allow/*' -- $exists_mtime_path[3]
+                and set -g __jv_direnv_allowed
+            else
+                set -a __jv_direnv_absent_paths $exists_mtime_path[3]
+            end
+        end
+        set -g __jv_direnv_present_mtimes "$(string join \n -- $present_mtimes)"
+
+        if not set -q __jv_direnv_present_paths[1]
+            echo "direnv: cannot read the watch list; exporting on every prompt" >&2
+        end
+      '';
+    };
   };
 
   # TODO: install ghostty here. check out the ghostty support in home-manager
