@@ -49,6 +49,7 @@ Goal: resolve the choice, control context use, and grow a reusable evidence inde
 - Evals and trust: `./references/poteto.md`, `./references/hamel-husain.md`, `./references/anthropic-engineering.md`, `./references/simon-willison.md`, `./references/birgitta-boeckeler.md`
 - Explanation and briefing: `./references/poteto.md`, `./references/matt-pocock.md`, `./references/simon-willison.md`, `./references/daniele-procida.md`
 - Writing for human readers: `./references/poteto.md`, `./references/matt-pocock.md`, `./references/anthropic-engineering.md`
+- Interaction and product framing: `./references/scott-jenson.md`
 
 ## Flow
 
