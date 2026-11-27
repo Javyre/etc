@@ -11,7 +11,6 @@ Transferable patterns:
 - good code is still costly after code gets cheap
 - subagents are mainly a context-pressure tool, not a magic multiplier
 - keep examples small and working
-- distrust unreviewed output and shallow benchmark theater
 
 Watch:
 - strongest on coding-agent practice, less on enterprise workflow org design

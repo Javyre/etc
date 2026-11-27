@@ -22,9 +22,8 @@ intent → agent move → user cost      → correction or recovery
 intent → agent move → agent struggle → eventual result
 ```
 
-User cost shows as correction, repetition, recovery, babysitting, and trust
-breaks. Agent struggle shows in the trace index as outliers in calls, output
-size, retries, or elapsed time; admit it only where the index shows one.
+Admit agent struggle only where the trace index shows an outlier in calls,
+output size, retries, or elapsed time.
 
 Trace each candidate to its exact episode, the text that moved the agent (an
 instruction, its own earlier text, or nothing), and current truth. Recover

@@ -15,7 +15,8 @@ and evals.
 **Friction** is cost that buys no useful judgment, control, or proof. It has
 two sources, and the user pays for both:
 
-- **User cost:** steering, correction, recovery, checking, or workaround.
+- **User cost:** steering, correction, repetition, recovery, checking,
+  babysitting, workaround, or trust breaks.
 - **Agent struggle:** tokens, context, and time spent on long searches,
   oversized or repeated reads, retries, dead ends, or missing information.
 

@@ -11,6 +11,6 @@ Useful for:
 
 Orientation reads:
 - https://caseymuratori.com/blog_0025
-- https://caseymuratori.com/blog_0015?trk=public_post_comment-text
+- https://caseymuratori.com/blog_0015
 - https://caseymuratori.com/blog_0016
 - https://caseymuratori.com/blog_0017

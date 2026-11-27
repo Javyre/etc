@@ -66,6 +66,24 @@ work; report any coverage or fixes blocked by an unresolved premise.
 5. **Security.** Map boundaries, authority, inputs, validation, secrets, and
    blast radius where present.
 
+**Follow the behavior.** When ownership moves, trace the old cases through the
+new path. Verify their final result and state which cases remain unproven.
+
+**Jurisdiction** is Review's authority, set by reconstructed intent. Accepted
+limits remain constraints. Contract challenges the user requests enter scope.
+
+Pre-existing behavior remains in scope when the diff changes its preconditions,
+owner, lifecycle, or effect. Re-evaluate it before excluding it.
+
+Use source, callers, tests, docs, change text, history, and primary refs as
+needed. Work descriptively: what exists, how it works, why it exists. Reserve
+findings, severity, fixes, and redesign for Review.
+
+Study is sufficient to enter Review when you can trace the main path without
+guessing. Return to Study whenever a finding depends on a new or disputed
+premise. Establish the premise from evidence or make the conclusion conditional
+on it.
+
 ### Scouts
 
 A **Scout** is a readonly Study worker for a bounded evidence question.
@@ -89,24 +107,6 @@ and run [`scripts/codex-review`](scripts/codex-review) on it in the
 background; when the user names a Codex, pass its command with `--codex`.
 Treat its findings as a scout's: verify each against source before adopting
 or rejecting it.
-
-**Follow the behavior.** When ownership moves, trace the old cases through the
-new path. Verify their final result and state which cases remain unproven.
-
-**Jurisdiction** is Review's authority, set by reconstructed intent. Accepted
-limits remain constraints. Contract challenges the user requests enter scope.
-
-Pre-existing behavior remains in scope when the diff changes its preconditions,
-owner, lifecycle, or effect. Re-evaluate it before excluding it.
-
-Use source, callers, tests, docs, change text, history, and primary refs as
-needed. Work descriptively: what exists, how it works, why it exists. Reserve
-findings, severity, fixes, and redesign for Review.
-
-Study is sufficient to enter Review when you can trace the main path without
-guessing. Return to Study whenever a finding depends on a new or disputed
-premise. Establish the premise from evidence or make the conclusion conditional
-on it.
 
 ## Review
 

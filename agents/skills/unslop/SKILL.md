@@ -45,8 +45,8 @@ Rule numbers are stable IDs; gaps mark removed rules.
 ### Style
 
 13. **Em dash overuse.** Avoid em dashes entirely. Use periods or commas only
-    (no parentheses, no en dashes, no hyphen-as-dash substitutes). If a thought
-    needs separation, end it and start a new sentence.
+    (no en dashes, no hyphen-as-dash substitutes). If a thought needs
+    separation, end it and start a new sentence.
 14. **Colon overuse.** Colons are fine before a list or example, not as
     mid-sentence connectors. "If you're coming from traditional automation:
     instead of registering event handlers, you describe conditions" adds
@@ -72,10 +72,10 @@ Rule numbers are stable IDs; gaps mark removed rules.
 
 ### Filler
 
-23. **Filler phrases.** "In order to" becomes "To". "Due to the fact that"
-    becomes "Because". "It is important to note that" gets deleted.
-24. **Excessive hedging.** "could potentially possibly be argued that it might"
-    becomes "may".
+23. **Filler phrases.** Write "to", not "in order to"; "because", not "due to
+    the fact that". Delete "it is important to note that".
+24. **Excessive hedging.** Write "may", not "could potentially possibly be
+    argued that it might".
 25. **Generic conclusions.** "The future looks bright." State specific plans
     or facts.
 
@@ -86,11 +86,11 @@ Rule numbers are stable IDs; gaps mark removed rules.
     surface"), bedrock, scaffolding (as metaphor), modality, paradigm,
     gold-plating, ratchet (as metaphor), evacuate (for moving code), endgame,
     north star, flywheel. These read as technical but usually have a plainer
-    concrete word. "Substrate" becomes "base". "Wedge in" becomes "add".
-    "Vector" becomes "way" or "method". "Gold-plating" becomes "more than the
-    job needs". "Ratchet" becomes the mechanism's real name or "a limit that
-    only tightens". "Evacuate" becomes "move out". "Endgame" becomes "the last
-    phase". Pick the concrete word.
+    concrete word. Write "base", not "substrate"; "add", not "wedge in";
+    "way" or "method", not "vector"; "more than the job needs", not
+    "gold-plating"; the mechanism's real name or "a limit that only
+    tightens", not "ratchet"; "move out", not "evacuate"; "the last phase",
+    not "endgame". Pick the concrete word.
 
 ### Plain speech
 
@@ -108,20 +108,20 @@ Rule numbers are stable IDs; gaps mark removed rules.
     to cancel", not "any key cancels". Name the actor when it matters: "the
     compiler validates queries", not "queries are validated". Never invent an
     actor to avoid a passive: "Removed without executing" is direct.
-30. **Cut adverbs, or use a stronger verb.** "runs quickly" becomes "is fast"
-    or the number. "significantly improves" becomes the measured delta. An
+30. **Cut adverbs, or use a stronger verb.** Write "is fast" or the number,
+    not "runs quickly"; the measured delta, not "significantly improves". An
     adverb propping up a weak verb means the verb is wrong.
-31. **Prefer the plain word.** "utilize" becomes "use", "leverage" becomes
-    "use", "facilitate" becomes "help", "numerous" becomes "many", "in the
-    event that" becomes "if". The fancier synonym is rarely clearer.
+31. **Prefer the plain word.** Write "use", not "utilize" or "leverage";
+    "help", not "facilitate"; "many", not "numerous"; "if", not "in the
+    event that". The fancier synonym is rarely clearer.
 32. **Mannered prose.** Metaphor or flourish where a literal phrase exists:
     aphorisms ("wire it or delete it"), rhetorical fragments for effect,
     personified code ("the plan holds it", "the child keeps its lifetime"),
     figurative verbs ("rides along", "stands on", "lands"), stock framing
-    phrases. "A dial worth turning" becomes "a parameter worth varying". Say
-    what you mean. Rule 26 covers metaphor nouns.
+    phrases. Write "a parameter worth varying", not "a dial worth turning".
+    Say what you mean. Rule 26 covers metaphor nouns.
 33. **Over-compression.** Dropped articles, verbless fragments, symbol-speak,
-    and abbreviations that make the reader decode instead of read. "Parser
-    rejects bad date → exit 2, no write" becomes "The parser rejects a bad
-    date, exits with code 2, and writes nothing." Write whole sentences with
+    and abbreviations that make the reader decode instead of read. Write "The
+    parser rejects a bad date, exits with code 2, and writes nothing", not
+    "Parser rejects bad date → exit 2, no write". Write whole sentences with
     their articles and verbs, and spell out arrows and abbreviations.
