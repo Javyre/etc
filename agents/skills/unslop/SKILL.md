@@ -104,10 +104,10 @@ Rule numbers are stable IDs; gaps mark removed rules.
     action.
 28. **Shorten or split dense sentences.** If the reader has to backtrack to
     parse a sentence, break it in two or drop clauses. One idea per sentence.
-29. **Active voice.** Prefer it. Catch "is/are/was/were + past participle" and
-    name the actor: "queries are validated" becomes "the compiler validates
-    queries", "the file is parsed by the loader" becomes "the loader parses
-    the file". Passive is fine only when the actor is unknown or doesn't matter.
+29. **Direct voice.** State the fact or give the order: write "press any key
+    to cancel", not "any key cancels". Name the actor when it matters: "the
+    compiler validates queries", not "queries are validated". Never invent an
+    actor to avoid a passive: "Removed without executing" is direct.
 30. **Cut adverbs, or use a stronger verb.** "runs quickly" becomes "is fast"
     or the number. "significantly improves" becomes the measured delta. An
     adverb propping up a weak verb means the verb is wrong.

@@ -144,6 +144,11 @@ Keep each meaning in a **single source of truth**. A behavior change should
 require one edit. Duplication costs maintenance and tokens and can give a rule
 more weight than intended.
 
+A rule that a stronger rule or philosophy implies is a candidate, not yet a
+duplicate. A model can hold the philosophy and still miss an application
+nobody spelled out. Keep the rule while it encodes an observed failure; cut
+it when a trial or later history shows the failure stays gone.
+
 The environment is a source of truth. A document that repeats config, scripts,
 directory layout, or tool help is a **cache**. Prefer a pointer when lookup is
 cheap. Cache expensive lookups only when the saved work earns the maintenance

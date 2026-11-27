@@ -21,6 +21,8 @@ Use runtime assertions liberally along the paths those tests exercise.
 
 ## Make cases cheap
 
+- Fixtures use invented names and data, never ones from the user's other
+  work, machine, or conversation.
 - Express starting state, actions, and expected results compactly. Exercise
   production code through feature boundaries, without binding fixtures to
   incidental internals.

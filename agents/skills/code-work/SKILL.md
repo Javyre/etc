@@ -15,33 +15,41 @@ Owns code understanding, the coding loop, testing, reader order, locality, diff 
   ownership, load `./references/how.md`.
 - Why: for rationale, a strange or deliberate shape, or history that may constrain a change, load `./references/why.md`.
 
-## Testing
-
-For executable-code design or changes, verification decisions, or review of
-tests and assertions, load [`references/testing.md`](references/testing.md)
-before choosing implementation or test shape.
-
-## System shape
-
-Before proposing or reviewing primitives, APIs, ownership, seams, phases, or
-composition, in code or in design discussion, load
-[`references/systems-design.md`](references/systems-design.md) and
-[`references/mechanics.md`](references/mechanics.md).
+## References
+Load each before the work it names.
+- Before writing or reviewing Rust or Zig:
+  [`references/rust-code-style.md`](references/rust-code-style.md),
+  [`references/zig-code-style.md`](references/zig-code-style.md).
+- For a rename, a naming review, or naming a new design:
+  [`references/naming.md`](references/naming.md).
+- For executable-code design or changes, verification decisions, or review
+  of tests and assertions, before choosing implementation or test shape:
+  [`references/testing.md`](references/testing.md).
+- Before proposing or reviewing primitives, APIs, ownership, seams, phases,
+  or composition, in code or in design discussion:
+  [`references/systems-design.md`](references/systems-design.md) and
+  [`references/mechanics.md`](references/mechanics.md).
+- Before implementing work that needs more than one reviewable step, or
+  when the user asks how to split it:
+  [`references/slices.md`](references/slices.md).
+- When trying a code change or comparison is the cheapest way to choose,
+  reject, or refine a direction: `$experiment` and
+  [`references/experiments.md`](references/experiments.md).
+- For taste alignment or an expression choice these rules do not settle:
+  [`references/code-expression.md`](references/code-expression.md).
 
 ## Coding loop
 
 1. Scope: infer intent and design scope from the request and repository
    contracts. Apply Code Work within them. Preserve project behavior unless
    redesign is in scope.
-2. System shape: choose the semantic shape (see System shape). Write a usage
-   sketch (see Sketch) for each interface the change adds or reshapes.
+2. System shape: choose the semantic shape. Write a usage sketch (see
+   Sketch) for each interface the change adds or reshapes.
 3. Mechanical realization: check that shape against state ownership, data layout,
    movement, control flow, cost, concurrency, and nearby proof. Use code and tests
    to expose mismatches. Fixed-shape mechanical work may start here.
-4. Code expression: make the chosen design legible through the shared rules below and
-   `./references/rust-code-style.md` or `./references/zig-code-style.md` when
-   active. For taste alignment or an expression choice these rules do not settle,
-   load `./references/code-expression.md`.
+4. Code expression: make the chosen design legible through the shared rules
+   below.
 5. Feedback:
    - A call site that no longer matches its usage sketch returns to Sketch.
    - Awkward composition or unclear ownership returns to System shape.
@@ -50,14 +58,12 @@ composition, in code or in design discussion, load
 6. Coherence: repeat until system shape, mechanical realization, and code expression
    agree on semantics and mechanics. Ownership, state, control flow, and cost
    must correspond.
+7. Self-review: before showing a change, reread the diff as its reviewer
+   against these rules: names, shapes, comments. Load `$unslop` for its prose.
 
 Establish the semantic shape before implementation. Use authorized edits and tests
 to refine it. Readiness requires Coherence and, after contract or
 model changes, completed Fallout.
-
-Slices: before implementing work that needs more than one reviewable step,
-or when the user asks how to split it, load
-[`references/slices.md`](references/slices.md).
 
 ## Sketch
 
@@ -86,8 +92,9 @@ A sketch is one coherent piece of code, not a list of features to cover:
   would write it. An invented case produces an interface for needs no
   caller has.
 - Detail: keep the lines that show the decision and cut setup and plumbing.
-  Write the part under discussion in full. An elided `{ ... }` or a field
-  layout compressed onto one line hides the decision the sketch should show.
+  Write the part under discussion in full. An elided `{ ... }`, a
+  placeholder name, or a field layout compressed onto one line hides the
+  decision the sketch should show.
 - Corners: when one sketch cannot show a case the design must handle, such
   as the failure path or a different kind of caller, add a sketch that
   differs in that one respect. Use the same concrete value, such as one
@@ -105,12 +112,6 @@ values or irreversible contracts decide the fork. Before committing an
 abstraction others will rely on, show its usage sketch in chat so the diff
 holds no design surprise. Report any design choice the implementation made
 that the sketch did not show.
-
-## Experiments
-
-When trying a code change or comparison is the cheapest way to choose, reject,
-or refine a direction, load `$experiment` and
-[`references/experiments.md`](references/experiments.md).
 
 ## Code expression
 
@@ -140,7 +141,9 @@ or refine a direction, load `$experiment` and
 
 ## Change scope
 
-- Tight diff: isolate semantic change from cleanup churn and avoid needless allocs. Scan nearby for the same pattern; report matches before expanding the diff.
+- Earned diff: every changed line serves the change or improves the code it
+  touches. Fix in place what the change makes wrong or confusing. Report
+  wider matches before expanding the diff.
 
 ### Fallout
 
@@ -239,8 +242,6 @@ name: `items` and `pinned_items`, not `normal_items`.
 
 - Contract drift: a rename that changes the model or hides behaviour is a
   contract change. Run new concept names by the user.
-- Naming work: for a rename, a naming review, or naming a new design, load
-  [`references/naming.md`](references/naming.md).
 - Imports: prefer scoped local imports, then go-style imports. Use qualified paths
   when import blocks get noisy.
 
@@ -259,8 +260,6 @@ name: `items` and `pinned_items`, not `normal_items`.
   itself: "Removed without executing", not "The engine removes it and
   carries…". One fact per sentence. Preserve an apt phrase or candid note
   when it helps. State uncertainty as uncertainty.
-- Self-review: before showing a change, reread every comment, doc comment,
-  and message it adds as that later reader, then load `$unslop` and apply it.
 - Audience: a comment speaks to whoever reads this code later, at any
   revision, with only the code in front of them: what holds and why it
   must, in the register of documentation. A doc comment speaks to callers

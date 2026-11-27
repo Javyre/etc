@@ -10,8 +10,8 @@ Load `$agent-work`, `$jv-review`, and `$writing-for-agents`. Dream is
 jv-review's Governing skill; writing-for-agents judges where each skill or
 instruction edit goes and how it reads.
 
-Goal: turn friction into the smallest durable change: a check, tool, access
-path, or skill or instruction edit.
+Goal: turn friction into a durable change (a check, tool, access path, or
+skill or instruction edit) that leaves the least skill prose doing the job.
 
 ## Study Delta
 
@@ -26,8 +26,10 @@ User cost shows as correction, repetition, recovery, babysitting, and trust
 breaks. Agent struggle shows in the trace index as outliers in calls, output
 size, retries, or elapsed time; admit it only where the index shows one.
 
-Trace each candidate to its exact episode and current truth. Recover intended
-behavior, cost, cause, recurrence or severity, and owner or ownership gap.
+Trace each candidate to its exact episode, the text that moved the agent (an
+instruction, its own earlier text, or nothing), and current truth. Recover
+intended behavior, cost, cause, recurrence or severity, and owner or
+ownership gap.
 
 Study is warm when every material candidate has source, cause, cost, and owner.
 
@@ -40,11 +42,11 @@ friction → cause → owner → remedy → regression risk
 **Durable** means useful after the original context is gone.
 
 Repeated friction is the strongest evidence; one severe trust break can qualify.
-Admit only remedies likely to change future behavior. Classify the cause
-first:
+Admit only remedies that change behavior the model's training does not
+already produce. Classify the cause first:
 
 ```text
-mechanical → check, test, hook, or tool
+mechanical → check, test, or tool, kept with the work, not in harness config
 access gap → expose logs, state, or a read-only service
 judgment   → skill or instruction edit, placed by progressive disclosure
 ```
@@ -65,7 +67,9 @@ covered already → check why it failed before deciding no edit
 ```
 
 One meaning, one owner. Before adding a rule, reword, merge, or prune the one
-that already owns the meaning; add lines only for truth no rule holds.
+that already owns the meaning; add lines only for truth no rule holds. In
+each owner you edit, prune prose that is low value, confusing, or implied by
+a stronger rule.
 
 Shared owners are project-agnostic. State the rule in the owner's terms, with
 examples that hold in any project; project specifics go to that project's
