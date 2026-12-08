@@ -2,7 +2,6 @@
   pkgs,
   config,
   lib,
-  inputs,
   inputs',
   ...
 }:
@@ -12,7 +11,6 @@ in
 {
   imports = [
     ./hm-agents.nix
-    inputs.quil.homeModules.default
   ];
 
   lib.jv.ln =
@@ -508,13 +506,6 @@ in
       "--color 16"
     ];
   };
-
-  # `quil` is a link to the build `zig build self` last made current.
-  programs.quil.enable = true;
-  # fish's C-r picks history with `quil pick`, replacing fzf's.
-  programs.quil.enableFishIntegration = true;
-  # M-j shows `quil log` in the prompt's place.
-  programs.quil.fishBindings."alt-j" = "quil_look_widget log";
 
   programs.git = {
     enable = true;

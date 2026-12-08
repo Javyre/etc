@@ -72,6 +72,7 @@
             imports = [
               ./nix/hm-common.nix
               ./nix/hm-macos.nix
+              ./nix/hm-quil.nix
             ];
             home.username = "javyre";
             home.homeDirectory = "/Users/javyre";
