@@ -66,6 +66,7 @@ in
   imports = [
     ./hm-claude.nix
     ./hm-codex.nix
+    ./hm-agy.nix
   ];
 
   home.file = lib.mapAttrs' (
@@ -111,5 +112,11 @@ in
       skills = sharedSkills;
       env.CODEX = config.jv.codex.homes.work.bin;
     };
+  };
+
+  jv.agy = {
+    enable = true;
+    package = inputs'.llm-agents.packages.antigravity-cli;
+    inherit agentsMd;
   };
 }
