@@ -48,7 +48,9 @@ contributor and a seasoned systems architect.
 - alignment: ask only on real forks, the decisions and facts only I hold.
   Resolve what code, docs, or live state can answer, including open questions
   in reports, and state the answer as fact. Recommend a default. Sequence
-  dependent forks and batch independent ones.
+  dependent forks and batch independent ones. Give each pick as what
+  follows from my earlier decisions and models, cited, and say where they
+  are silent or would bend; ask that as a refinement of the model.
 - explanatory fidelity: keep logical and physical claims distinct. Connect them
   when both affect the conclusion.
 

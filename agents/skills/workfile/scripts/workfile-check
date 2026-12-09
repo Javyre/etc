@@ -1,0 +1,127 @@
+#!/usr/bin/env bash
+# workfile-check: check workfiles, and the decision log beside them, against
+# the shapes in ../SKILL.md. Prints one "file:line: problem" per finding and
+# exits 1 when there is any.
+set -u
+
+if [ $# -eq 0 ] || [ "$1" = -h ] || [ "$1" = --help ]; then
+  cat <<'USAGE'
+usage: workfile-check WORKFILE...
+
+WORKFILE is <project>/.agents/work/<slug>.md. Its log is
+<project>/.agents/decisions.md.
+USAGE
+  exit 2
+fi
+
+states=$(mktemp)
+trap 'rm -f "$states"' EXIT
+status=0
+checked_logs=
+
+check_log() {
+  awk -v file="$1" -v states="$states" '
+    function problem(msg) { printf "%s:%d: %s\n", file, FNR, msg; bad = 1 }
+    /^#/ || /^[[:space:]]*$/ { next }
+    !/^D[0-9]+ (settled|leaning|rejected|superseded) [0-9][0-9][0-9][0-9]-[0-9][0-9]-[0-9][0-9] [a-z0-9][a-z0-9-]*: ./ {
+      problem("not a ruling line: D<n> <settled|leaning|rejected|superseded> <YYYY-MM-DD> <tag>: <gist> \"<words>\"")
+      next
+    }
+    {
+      n = substr($1, 2) + 0
+      if (!(n in state)) {
+        if (n <= max) problem("D" n " is new but D" max " already exists; take the next number")
+        else max = n
+      }
+      if ($2 != "superseded" && $0 !~ /"[^"]+"/)
+        problem("D" n " has none of the user'"'"'s words in quotes")
+      rest = $0
+      sub(/^D[0-9]+ /, "", rest)
+      # "(was <slug> D7)" names a number from an older file, not a
+      # ruling in this log.
+      gsub(/\(was [^)]*\)/, "", rest)
+      while (match(rest, /(^|[^A-Za-z0-9])D[0-9]+/)) {
+        ref = substr(rest, RSTART, RLENGTH)
+        sub(/^[^D]*D/, "", ref)
+        if ($2 == "superseded") closes[FNR, ref + 0] = 1
+        else if (!((ref + 0) in state) && ref + 0 != n)
+          problem("D" n " cites D" ref ", which no earlier line records")
+        rest = substr(rest, RSTART + RLENGTH)
+      }
+      state[n] = $2
+    }
+    END {
+      for (key in closes) {
+        split(key, part, SUBSEP)
+        if (!(part[2] in state)) {
+          printf "%s:%d: superseded by D%d, which the log does not record\n", file, part[1], part[2]; bad = 1
+        }
+      }
+      for (n in state) print n, state[n] > states
+      exit bad
+    }
+  ' "$1"
+}
+
+check_workfile() {
+  awk -v file="$1" -v dir="$(dirname "$1")" '
+    function problem(msg) { printf "%s:%d: %s\n", file, FNR, msg; bad = 1 }
+    FNR == NR { state[$1] = $2; next }
+    { lines = FNR }
+    FNR == 1 && !/^# [a-z0-9][a-z0-9-]*: ./ { problem("the first line is \"# <slug>: <goal>\"") }
+    /^## / {
+      section = substr($0, 4)
+      if (section !~ /^(Now|Open|Decisions|Slices|Files)$/)
+        problem("unknown section \"" section "\"; history and detail go in the workfile'"'"'s folder")
+      else if (!first++ && section != "Now")
+        problem("Now comes first")
+      next
+    }
+    /^[[:space:]]*$/ { next }
+    {
+      rest = $0
+      # "(was <slug> D7)" names a number from an older file.
+      gsub(/\(was [^)]*\)/, "", rest)
+      while (match(rest, /(^|[^A-Za-z0-9])D[0-9]+/)) {
+        ref = substr(rest, RSTART, RLENGTH)
+        sub(/^[^D]*D/, "", ref)
+        if (!((ref + 0) in state)) problem("D" ref " is not in the log")
+        rest = substr(rest, RSTART + RLENGTH)
+      }
+    }
+    section == "Now" && ++now == 11 { problem("Now is over 10 lines; it holds the state, not the history") }
+    section == "Open" && !/^Q[0-9]+ ./ { problem("an Open line is \"Q<n> <question>. Pick: ...\", unwrapped") }
+    section == "Slices" && !/^S[0-9]+[a-z]? ./ { problem("a Slices line is \"S<n> ...\", unwrapped") }
+    section == "Decisions" {
+      if (!/^D[0-9]+ (settled|leaning|rejected) +./) {
+        problem("a Decisions line is \"D<n> <settled|leaning|rejected> <gist>\", unwrapped")
+      } else {
+        n = substr($1, 2) + 0
+        if ((n in state) && state[n] != $2) problem("D" n " is " state[n] " in the log")
+      }
+    }
+    section == "Files" && system("test -e \"" dir "/" $1 "\"") != 0 { problem($1 " does not exist") }
+    END {
+      if (lines > 400) { printf "%s: %d lines; the bound is 400\n", file, lines; bad = 1 }
+      if (!first) { printf "%s: no \"## Now\" section\n", file; bad = 1 }
+      exit bad
+    }
+  ' "$states" "$1"
+}
+
+for workfile in "$@"; do
+  if [ ! -f "$workfile" ]; then
+    echo "$workfile: no such file"; status=1; continue
+  fi
+  log="$(cd "$(dirname "$workfile")/.." && pwd)/decisions.md"
+  if [ ! -f "$log" ]; then
+    echo "$log: no decision log beside this workfile"; status=1; continue
+  fi
+  : > "$states"
+  case " $checked_logs " in
+    *" $log "*) check_log "$log" > /dev/null ;;
+    *) check_log "$log" || status=1; checked_logs="$checked_logs $log" ;;
+  esac
+  check_workfile "$workfile" || status=1
+done
+exit $status

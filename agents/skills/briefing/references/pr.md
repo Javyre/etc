@@ -22,8 +22,8 @@ take a section, spread across several, fold into another, or shrink to
 nothing when the change does not need it.
 
 - **Decision ledger.** When the reader has made decisions this change
-  expresses, stated in chat, in a workfile, or in review threads, list one
-  row per decision: its gist, a diff link to where it lands, and whether it
+  expresses, stated in chat, in the decision log, or in review threads, list
+  one row per decision: its gist, a diff link to where it lands, and whether it
   lands as decided, deviates, or is new to the reader. Deviations and new
   decisions come first. When it exists, this ledger usually leads the brief.
   It adds to the review preparation below and does not replace it: the

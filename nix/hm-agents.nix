@@ -58,6 +58,7 @@ let
     "standup"
     "typesetting"
     "unslop"
+    "workfile"
     "writing-for-agents"
     "writing-for-humans"
   ] (name: ln "agents/skills/${name}");

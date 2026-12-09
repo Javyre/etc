@@ -53,6 +53,9 @@ Load each before the work it names.
 5. Feedback:
    - A call site that no longer matches its usage sketch returns to Sketch.
    - Awkward composition or unclear ownership returns to System shape.
+   - A fix that repeats the shape of an earlier fix returns to System shape:
+     name the class and propose the primitive or invariant that makes both
+     follow by construction, before the second point fix.
    - Hidden state, cost, or implementation strain returns to Mechanical realization.
    - Code friction returns to whichever shape it exposes as wrong.
 6. Coherence: repeat until system shape, mechanical realization, and code expression

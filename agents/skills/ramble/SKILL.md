@@ -23,6 +23,9 @@ Say "Starting ramble." in your first reply.
   Mark each item settled, leaning, or unsure as they meant it, and add no
   confidence they did not express: this list becomes their decisions.
 - **Inferred.** What you read into it, marked as yours to confirm or kill.
+- **Model.** What an item follows from or bends among their earlier
+  rulings and models, by number with its gist. When two rulings share a
+  shape that no model states, propose the statement.
 - **Open.** A few threads worth rambling on next, phrased as prompts.
   Recommend an answer where you have a view. Each item stands alone: one
   decision, in concrete terms. A label from an earlier turn, such as an
@@ -39,10 +42,10 @@ the misunderstanding it fixes; leave no trace of it.
 
 ## Saving
 
-Keep the state in the conversation. Write it down only when the user says
-you are aligned, says save, or ends the session. Then write it where the
-work keeps its record: a workfile when one is in use (load `$agent-work` and
-its workfile reference), otherwise the file the user names, or the
-conversation. Keep leanings and useful hedges in their own states.
+Your reflections and guesses stay in the conversation. When the project
+keeps a decision log or a workfile, load `$workfile` and record what the
+user settles or leans on as they say it, without asking. Otherwise write
+only when the user says you are aligned, says save, or ends the session, to
+the file they name. Keep leanings and useful hedges in their own states.
 
 Complete when the user confirms you are aligned, or stops the ramble.

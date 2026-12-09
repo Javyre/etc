@@ -22,9 +22,9 @@ window contains relevant progress.
 ## Mine
 
 Mine every relevant agent session in the window, Codex and Claude Code, in
-each root your instructions let you read, and the workfiles under
-`.agents/work/`. Name any root you could not read. Group related sessions by
-workstream before judging them.
+each root your instructions let you read, the workfiles under
+`.agents/work/`, and the decision log beside them. Name any root you could
+not read. Group related sessions by workstream before judging them.
 
 ```text
 sessions → workstreams → outcomes

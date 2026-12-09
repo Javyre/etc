@@ -62,9 +62,10 @@ when the brief in hand is better served another way.
 - **Framed.** The index states the **frame**: the decisions first (each with
   its gist, its state, and the page that informs it), then a terse metadata
   block of what the reader acts on (the seed and its state, the pins, the
-  date checked, and the assumed reader baseline). When a workfile exists for
-  the work, its decisions are the source: cite them with their gist and
-  state. A brief settles no decision; it lists new ones as proposed.
+  date checked, and the assumed reader baseline). When the project keeps a
+  decision log (`$workfile`), its rulings are the source: cite them with
+  their gist and state. A brief settles no decision; it lists new ones as
+  proposed.
   The baseline (from `$writing-for-humans`) sets what pages skip, the
   vocabulary, the prose style, and which code is the reader's own. When the
   seed is pinned older than the repository head, the index lists the later
