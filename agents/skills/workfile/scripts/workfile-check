@@ -91,6 +91,7 @@ check_workfile() {
     }
     section == "Now" && ++now == 11 { problem("Now is over 10 lines; it holds the state, not the history") }
     section == "Open" && !/^Q[0-9]+ ./ { problem("an Open line is \"Q<n> <question>. Pick: ...\", unwrapped") }
+    section == "Open" && ++open == 13 { problem("Open is over 12 questions; answer one from the log and the code, or bring the oldest to the user") }
     section == "Slices" && !/^S[0-9]+[a-z]? ./ { problem("a Slices line is \"S<n> ...\", unwrapped") }
     section == "Decisions" {
       if (!/^D[0-9]+ (settled|leaning|rejected) +./) {

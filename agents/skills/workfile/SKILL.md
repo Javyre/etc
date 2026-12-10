@@ -48,8 +48,11 @@ A line is a number, a state, the date, the workstream's slug or the area, a
 gist, the user's words, and the rulings it rests on.
 
 - **Only the user's word.** `settled` means they said it plainly or
-  confirmed it. `leaning` keeps their hedge, and work may build on it and
-  says so. `rejected` stays so nobody proposes it again. Your suggestion, a
+  confirmed it. `leaning` keeps their hedge ("I think we should", "for
+  now"), even on an instruction, until they restate it firmly; work may
+  build on it and says so. `rejected` stays so nobody proposes it again.
+  Their report of a defect is a `settled` ruling that the behaviour is
+  wrong, with a gist that starts "Bug:". Your suggestion, a
   reviewer's finding, or a plan they have not ruled on waits in a workfile's
   Open. When they answer your proposal with a short yes, the gist states
   what they agreed to and nothing more.
@@ -65,6 +68,13 @@ gist, the user's words, and the rulings it rests on.
 - **One line.** Never wrap a line. A search then returns whole rulings.
 - **`from`.** Name the rulings this one rests on: the premises you showed
   when you asked, or the ones they named.
+- **Conflict.** When two rulings in force disagree and the later one
+  plainly replaces the earlier on the same subject, the user has already
+  ruled: restate the earlier line without the replaced clause, or close it
+  with a `superseded` line, citing the later one. When it is unclear which
+  holds, neither wins by date: put a question in the Open of the workfile
+  the newer one belongs to, naming both and your pick, and build on
+  neither until the user answers.
 
 ## Looking up
 
@@ -145,6 +155,9 @@ retry/review-log.md  review rounds and CI for S1
   the folder; if it is still over, the work is more than one workstream.
   Split it: the child names its parent in `Part of:`, and the parent's slice
   line names the child.
+- **Open is bounded** at 12 questions. At the bound, close one before
+  adding one: answer it from the log and the code, or bring the oldest to
+  the user.
 
 ## Lifecycle
 
