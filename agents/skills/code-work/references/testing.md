@@ -54,8 +54,52 @@ Use runtime assertions liberally along the paths those tests exercise.
   earns the cost. Verify with relevant assertions and runtime safety enabled.
   Follow language-specific build semantics. Correctness must not depend on a
   disabled check.
-- Retain explicit behavioral expectations. Internal consistency cannot establish
-  that a feature produces the intended result.
+
+## Invariant or policy
+
+Assert invariants. Make policy readable, and protect it with a few examples.
+
+- An invariant is a rule that every acceptable version of the product
+  obeys: in a library's lending system, "a copy is on loan to at most one
+  member".
+- Policy is a behaviour the product chose and could have chosen otherwise:
+  "a loan lasts three weeks".
+
+An assertion that computes what policy should do is the product written twice.
+The copy shares the product's mistakes, and you edit it at every product
+change.
+
+To tell the two apart, apply two tests in order:
+
+1. Alternative product. Try to name a reasonable product that breaks the
+   rule. A library that lends for two weeks is reasonable, so "three
+   weeks" is policy. No reasonable library lends one copy to two members
+   at once, so that rule is an invariant. Ask at the level of the thing
+   under test: least-recently-used eviction is policy for an application
+   that chose a cache, and an invariant of the LRU cache it chose.
+2. Crash. If the first test does not settle it, ask whether production
+   should crash when the rule breaks. If yes, the rule is an invariant. A
+   crash is the right response to a broken invariant: the code is wrong,
+   and running on would act on corrupt state. Bad input and recoverable
+   failures are expected, so they take the error contract and never a
+   crash.
+
+Some rules stay unclear after both tests. Bring those to the user with your
+pick.
+
+Then check each in its own way:
+
+- Invariant: assert it in production code when the check is cheap, so every
+  test and generated scenario exercises it. When it costs too much there,
+  or needs state that no single owner sees, assert it in test code that
+  runs after each step of every scenario.
+- Policy: first write it so a reader can check it against the spec where it
+  sits (Code Work, Behaviour locality). Then add example tests, with
+  expected outcomes taken from the spec, only for what Choose protection
+  admits: a representative story, a plausible failure, a past regression.
+  One test per branch of the policy is the second copy again. Assertions
+  cannot stand in for the examples you keep, because assertions pass a
+  product that does the wrong thing.
 
 ## Oracles and feedback
 

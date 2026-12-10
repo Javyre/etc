@@ -75,8 +75,9 @@ and whose owners expose deep, honest interfaces.
 - Transparent combinator: when a call sequence recurs and makes no policy
   choice, name it. Keep policy at the call site. Accept minor awkwardness
   first. Add sparingly.
-- Variant seam: keep semantically distinct operations separate until evidence
-  establishes a shared contract.
+- Variant seam: operations whose meanings differ stay separate. Before
+  treating two as different, say what differs in meaning. A difference only
+  in mechanics or in the caller is one meaning, and takes one rule.
 - Coordinator/worker: the coordinator owns order, staging, retry, and shared
   policy. Workers own narrow, deep mechanics.
 - Policy owner: retry, fallback, timeout, and readiness stay with the caller or

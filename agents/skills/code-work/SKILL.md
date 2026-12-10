@@ -53,7 +53,8 @@ Load each before the work it names.
 5. Feedback:
    - A call site that no longer matches its usage sketch returns to Sketch.
    - Awkward composition or unclear ownership returns to System shape.
-   - A fix that repeats the shape of an earlier fix returns to System shape:
+   - A fix that repeats the shape of an earlier fix, or a proposal that adds
+     a case beside an existing rule, returns to System shape:
      name the class and propose the primitive or invariant that makes both
      follow by construction, before the second point fix.
    - Hidden state, cost, or implementation strain returns to Mechanical realization.
@@ -109,8 +110,11 @@ A sketch is one coherent piece of code, not a list of features to cover:
 
 Derive each shape from first principles: the system's own state, invariants,
 and costs. Precedent checks the derivation for missed constraints; it never
-justifies the shape on its own. Compare at most two credible shapes and
-recommend one. Proceed on reversible engineering choices. Ask when product
+justifies the shape on its own. Compare at most two credible shapes, each in
+the strongest form its advocate would build, and recommend one. A comparison
+against a weak rival only confirms the favourite. Sketches and reasoning
+usually carry the comparison; build a trial only when its result can change
+the choice and it costs less than choosing wrong. Proceed on reversible engineering choices. Ask when product
 values or irreversible contracts decide the fork. Before committing an
 abstraction others will rely on, show its usage sketch in chat so the diff
 holds no design surprise. Report any design choice the implementation made
@@ -137,10 +141,27 @@ that the sketch did not show.
 
 ## Behaviour locality
 
+A reader learns what the code does at the call site, and every jump to a
+definition costs them their place. Locality of behaviour (LoB) keeps each
+decision readable where it is made. The aim is code that states its intended
+behaviour so fully in place that reading it is the check.
+
 - Ownership: keep behaviour and policy in the subsystem, phase, or caller that
   owns the decision.
-- Special cases: keep ugliness near the phase that needs it.
-- Sharing: prefer local duplication when reuse blurs ownership.
+- Call site: write the operation where it happens, in plain terms: the
+  struct literal, the match, the control flow with its locals.
+- One rule: when a behaviour appears in several places, write one rule and
+  send every case through it. This applies to code paths, product rules,
+  and interaction. One rule makes every case correct at once, including
+  cases nobody listed, and a reader who knows the rule knows each case
+  without checking it. Cases handled one by one each need finding, fixing,
+  and testing, and some get missed. When a case seems to need its own
+  handling, the rule is usually too narrow. Widen it until the case follows
+  from it. Keep a case separate when its meaning differs, say what differs,
+  and keep it in the phase that needs it.
+- Sharing: one rule means one meaning, not one copy of the text. Two places
+  that do the same thing for different reasons stay separate, and local
+  duplication is better than reuse that blurs who owns the decision.
 
 ## Change scope
 
@@ -178,9 +199,12 @@ with its scope and impact.
 - Concrete shape: preserve user-named shapes unless the user asks to redesign them.
 - Plain first: check correctness and easy perf wins before compressing medium or large work; compress only while semantics stay clear.
 - Proof ladder: names, visual symmetry, assertions, then types or helpers. Escalate when risk or ownership earns the weight.
-- Deletion test: a helper, type, or layer earns its place through owned state,
-  invariants, mechanics, a cheap proof boundary, or caller complexity that
-  reappears when removed. Single-use is valid. Reuse adds evidence.
+- Deletion test: code the reader must leave the call site to read, such as
+  a helper, a layer, or a type declared elsewhere, is worth the jump when it
+  holds something the call site cannot: owned state, an invariant, real
+  mechanics, a cheap proof boundary, or logic that every caller would
+  repeat. One caller rarely meets that, so code with one caller stays
+  inline, or in the nearest scope the language allows.
 - Abstraction cost: remove layers that obscure owner, control, or cost. Traits, macros, and generation must keep hidden work, seam truth, and cost explicit.
 - Defensive code: a guard or catch protects a trust boundary, implements an
   explicit failure contract, or handles an observed failure. Internal uncertainty
@@ -192,6 +216,18 @@ with its scope and impact.
   returns to the model or owner.
 - Control flow: keep the successful path visible. Exit early for boundary failures.
 - Type truth: parse and validate external values at the boundary. Keep internal types honest; do not weaken them to accommodate implementation friction.
+- Visible outcomes: a program that cannot do what its caller or user
+  requested says so, and code that is knowingly wrong says so.
+  - Changed value: reject a value outside its contract. The caller believes
+    the program used the value it sent, and input the program accepts once
+    becomes input callers rely on. Clamp, saturate, truncate, or default
+    only as a deliberate choice, in one place, with the reason beside it.
+  - Failure: report it where it happens, to the caller, the user, or a log.
+    A swallowed failure shows up later and far from its cause, where it
+    costs much more to trace.
+  - Compromise: mark a shape you know is wrong or temporary with a `HACK:`
+    comment that says what is wrong and what it stands in for. Readers take
+    unmarked code as intended and build on it.
 
 ## Names and imports
 
@@ -220,7 +256,9 @@ name at hand:
   one. A brand-new word announces a brand-new concept; save it for one.
   Separate modules keep meanings apart.
 - Call site: a name reads right where callers write it, qualifier included:
-  `testing.parse` leaves the reader asking "parse what?". Operations are
+  `testing.parse` leaves the reader asking "parse what?". A name reads right
+  when the reader knows what the call does without opening it; how well the
+  line scans as a sentence is not the measure. Operations are
   imperative verbs; API names match the user-facing names for the same action.
 - Familiarity: use what the domain, upstream tool, or docs call it, with its
   established abbreviations. A precedent's word carries its precedent's

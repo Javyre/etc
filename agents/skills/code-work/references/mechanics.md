@@ -9,12 +9,34 @@ Goal: preserve mechanical truth and the important cost shape with the simplest p
 ## Mechanical truth
 
 - Mechanical truth: shape internal primitives around representation, transitions, invariants, movement, and cost.
-- Cost model: structural proof handles obvious passes, allocs, copies, locality, and asymptotics; measure uncertain or material tradeoffs.
-- Workload: product use sets priority. Benchmarks settle mechanical ambiguity within it. Confirm inferred use before it changes algorithm or retained state.
+- Data first: start from the data: what is stored, how it is laid out, and
+  how the common story reads and transforms it. The machine spends its time
+  moving memory, so layout and access decide cost more than code structure
+  does. Give the data-oriented shape full weight in every proposal; it
+  tends to be underweighed.
+- Cost model: reason from the machine: passes, allocations, copies,
+  indirection, and memory access. This reasoning settles most choices
+  without a run. A complexity bound describes growth and ignores the
+  constant, so use it where sizes are unbounded. At the sizes the product
+  meets, the simple contiguous algorithm is often faster by orders of
+  magnitude.
+- Workload: cost is all the work done on the common, realistic story, on
+  every thread. Work moved to another thread still drains the battery. The
+  common path does not pay for a rare one. Confirm inferred use before it
+  changes algorithm or retained state.
+- Measurement: a run costs time and battery, so measure when the
+  fundamentals leave a material choice open and the run is cheap. Otherwise
+  state the reasoning and name the proof gap. Count cycles with cold caches
+  before instructions, because instruction counts hide memory access.
+  Compare work done, because a fast machine makes any absolute time look
+  fine.
 
 ## Retained state
 
-- Earned state: recompute by default; retain progress only when cost earns explicit ownership, invalidation, and rebuild.
+- Earned state: make the work cheap before caching it, because a cache
+  hides the cost and adds state to invalidate and an indirection to follow.
+  Recompute by default; retain progress only when cost earns explicit
+  ownership, invalidation, and rebuild.
 
 ## Data layout
 

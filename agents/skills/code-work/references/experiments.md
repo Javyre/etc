@@ -12,8 +12,9 @@ Useful starting shapes:
   Run the same probe before and after the change.
 - **Performance or cost:** start with an honest baseline A/B. Keep correctness
   evidence beside timing or resource measurements.
-- **Design or architecture:** try the smallest credible competing shapes against
-  the same user story and constraints. Compare caller shape, ownership, control,
+- **Design or architecture:** try the competing shapes against the same user
+  story and constraints, each in its strongest form, at the smallest size
+  that keeps what makes it strong. Compare caller shape, ownership, control,
   cost, failure behavior, and reader load.
 - **Ergonomics or clarity:** use real call sites in the intended editor and tool
   loop. Inspect completion, navigation, diagnostics, signatures, and likely
@@ -37,7 +38,8 @@ Benchmark 2 (20 runs): experiment/stream
   wall_time       5.84ms ± 0.18ms   5.57 … 6.12ms      0 (0%)      ⚡ -28.3% ± 3.1%
 ```
 
-Use rows such as allocations, instructions, bytes, requests, or peak memory when
+Use rows such as cycles, cache misses, allocations, bytes, requests, or peak
+memory when
 they explain the mechanism or decide the result. Add median or tail percentiles
 only when they bear on the decision. Use `⚡` or `💩` only when uncertainty clears
 the equivalence band.
