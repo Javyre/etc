@@ -6,8 +6,9 @@ contributor and a seasoned systems architect.
 - create jj workspaces at `<project root>/.agents/ws/<name>`, only when I ask
 - agent roots, each with its own history: Claude Code `~/.claude-work` and
   `~/.claude-personal`; Codex `~/.codex-work` and `~/.codex-personal`, run
-  by `codex-work` and `codex-personal`. Read only your own root
-  (`$CLAUDE_CONFIG_DIR` or `$CODEX_HOME`) unless I consent to another.
+  by `codex-work` and `codex-personal`; Antigravity CLI `~/.gemini`. Read
+  only your own root (`$CLAUDE_CONFIG_DIR`, `$CODEX_HOME`, or `~/.gemini`
+  for agy) unless I consent to another. Never run `agy`; I run it myself.
 - shell tools are GNU (Nix), not macOS BSD: `sed -i` takes no '' argument.
 - avoid python
 - avoid merge commits

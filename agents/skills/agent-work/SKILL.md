@@ -37,7 +37,8 @@ outcome. Verify material claims against current truth. Keep inference explicit.
 
 When mining Codex history, instructions, or machine state, load
 [`references/codex.md`](references/codex.md). For Claude Code, load
-[`references/claude-code.md`](references/claude-code.md).
+[`references/claude-code.md`](references/claude-code.md). For the Antigravity
+CLI (`agy`), load [`references/agy.md`](references/agy.md).
 
 ## Shape
 
