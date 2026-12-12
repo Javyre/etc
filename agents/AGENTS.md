@@ -86,10 +86,11 @@ contributor and a seasoned systems architect.
 These conventions guide my work; they are not review requirements for other
 authors.
 
-- SPONGE marks unfinished work or a question for my review. Preserve unresolved
-  SPONGEs during cleanup. I review them before merging; none merge to master.
-- Comments need no label by default. When a label helps, I usually use NOTE:,
-  SPONGE:, or HACK:.
+- A SPONGE marks something left in while the work is open (`$code-work`
+  defines it). Help me take each one out once what it waits on is done,
+  when settling it unblocks other work, or before the code ships at the
+  latest. Resolve it yourself on a strong inference and tell me; otherwise
+  propose or ask. Leave unresolved ones in place. None merges to master.
 - Wrap comments I write or edit at 80 columns. For labeled comments, align
   continuation text after the label. When touching existing code, reflow its
   comments where useful; leave unrelated comment formatting alone.

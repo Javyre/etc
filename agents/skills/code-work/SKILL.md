@@ -225,9 +225,10 @@ with its scope and impact.
   - Failure: report it where it happens, to the caller, the user, or a log.
     A swallowed failure shows up later and far from its cause, where it
     costs much more to trace.
-  - Compromise: mark a shape you know is wrong or temporary with a `HACK:`
-    comment that says what is wrong and what it stands in for. Readers take
-    unmarked code as intended and build on it.
+  - Compromise: say so in a comment where the reader meets it, because
+    readers take unmarked code as intended and build on it. Label it as
+    Code comments defines: a workaround is a `HACK:`, an accepted limit a
+    `NOTE:`.
 
 ## Names and imports
 
@@ -313,3 +314,17 @@ name: `items` and `pinned_items`, not `normal_items`.
 - Maintenance: when changing the relevant code, check that its comments
   still hold. Remove stale claims; preserve reasons that still constrain
   the change.
+- Labels: most comments need none. A label tells the reader what to do
+  with the comment, so use one only when there is something to do.
+  - `NOTE:` a fact the code cannot show, without which the reader would
+    misjudge it: an assumption nobody checks, the reason for a surprising
+    shape, a contract for the caller, a limit accepted on purpose. The
+    code is right while that fact holds. A reader who finds it no longer
+    true reconsiders the code.
+  - `HACK:` code that is knowingly the wrong shape. Say what is wrong and
+    what the right shape is, or what it waits on.
+  - `TODO:` an improvement that can wait. The code ships without it.
+  - `SPONGE:` something left in place while the work is open, as a surgeon
+    leaves a sponge in: a stub, a step that waits on another, a question
+    for the user. Say what it waits on. Count the sponges before the work
+    closes; each one is taken out or decided by then.
